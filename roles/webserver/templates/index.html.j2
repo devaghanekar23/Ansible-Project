@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <style>
+/* ---------- Base ---------- */
+:root{
+  --blue:#2563eb; --deep:#1d4ed8; --ink:#172554; --muted:#475a85;
+  --teal:#06b6d4; --violet:#7c3aed; --green:#16a34a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh;
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  color:var(--ink);
+  text-align:center;
+  background:linear-gradient(120deg,#eef3ff,#e0ecff,#eaf7ff,#eef3ff);
+  background-size:300% 300%;
+  animation:bgShift 16s ease infinite;
+  overflow-x:hidden;
+}
+@keyframes bgShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* ---------- Floating background blobs ---------- */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45}
+.b1{width:340px;height:340px;background:#60a5fa;top:-80px;left:-80px;animation:drift1 14s ease-in-out infinite}
+.b2{width:300px;height:300px;background:#22d3ee;bottom:-90px;right:-60px;animation:drift2 18s ease-in-out infinite}
+.b3{width:240px;height:240px;background:#a78bfa;top:45%;left:60%;animation:drift3 22s ease-in-out infinite}
+@keyframes drift1{50%{transform:translate(160px,120px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-180px,-100px) scale(1.2)}}
+@keyframes drift3{50%{transform:translate(-220px,80px) scale(.85)}}
+
+/* ---------- Header ---------- */
+header{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px 40px;color:#fff;
+  background:linear-gradient(90deg,#1d4ed8,#2563eb,#0891b2,#1d4ed8);
+  background-size:300% 100%;
+  animation:slideDown .8s ease both,headerFlow 12s linear infinite;
+  box-shadow:0 6px 24px rgba(29,78,216,.28);
+}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:none;opacity:1}}
+@keyframes headerFlow{to{background-position:-300% 0}}
+.brand{display:flex;align-items:center;gap:12px}
+.brand h2{margin:0;font-size:1.25rem;letter-spacing:.3px}
+.logo{
+  width:30px;height:30px;border-radius:50%;
+  border:3px solid rgba(255,255,255,.35);border-top-color:#fff;
+  animation:spin 1.6s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.status{
+  display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:600;
+  background:rgba(255,255,255,.16);padding:7px 16px;border-radius:999px;
+}
+.dot{position:relative;width:10px;height:10px;border-radius:50%;background:#4ade80}
+.dot::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  border:2px solid #4ade80;animation:ping 1.8s ease-out infinite;
+}
+@keyframes ping{0%{transform:scale(.4);opacity:.9}100%{transform:scale(1.3);opacity:0}}
+
+/* ---------- Card with rotating glow border ---------- */
+main{padding:70px 20px 40px}
+.card{
+  position:relative;max-width:720px;margin:0 auto;border-radius:20px;overflow:hidden;
+  padding:3px;
+  box-shadow:0 20px 60px rgba(37,99,235,.22);
+  animation:rise 1s .3s cubic-bezier(.2,.8,.2,1) both,floaty 6s 1.4s ease-in-out infinite;
+}
+.card::before{
+  content:"";position:absolute;left:50%;top:50%;width:160%;aspect-ratio:1;
+  background:conic-gradient(from 0deg,#2563eb,#06b6d4,#7c3aed,#2563eb);
+  transform:translate(-50%,-50%) rotate(0deg);
+  animation:rotate 7s linear infinite;
+}
+@keyframes rotate{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(50px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+.card-inner{position:relative;background:#fff;border-radius:18px;padding:48px 28px 40px}
+
+/* ---------- Text ---------- */
+h1{
+  margin:0 0 12px;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;
+  background:linear-gradient(90deg,#2563eb,#06b6d4,#7c3aed,#2563eb);
+  background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:shine 6s linear infinite,fadeUp .9s .6s both;
+}
+@keyframes shine{to{background-position:-300% 0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.lead{font-size:1.15rem;color:var(--muted);margin:0 0 30px;animation:fadeUp .9s .8s both}
+
+/* ---------- Info row ---------- */
+.info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.item{
+  background:#f4f7ff;border:1px solid #dbe5fb;border-radius:12px;padding:16px 10px;
+  display:flex;flex-direction:column;gap:4px;
+  animation:fadeUp .8s both;transition:transform .3s,box-shadow .3s,background .3s;
+}
+.item:nth-child(1){animation-delay:1s}
+.item:nth-child(2){animation-delay:1.15s}
+.item:nth-child(3){animation-delay:1.3s}
+.item:hover{transform:translateY(-6px);background:#fff;box-shadow:0 10px 24px rgba(37,99,235,.18)}
+.label{font-size:.8rem;color:var(--muted)}
+.value{font-size:1.1rem;font-weight:700;word-break:break-word}
+.value.ok{color:var(--green)}
+
+/* ---------- Progress bar ---------- */
+.progress{height:8px;margin:32px auto 26px;max-width:420px;background:#e2e9fb;border-radius:999px;overflow:hidden}
+.progress span{
+  display:block;height:100%;width:0;border-radius:999px;
+  background:linear-gradient(90deg,#2563eb,#06b6d4,#2563eb);background-size:200% 100%;
+  animation:fill 2.4s 1.5s ease forwards,flow 2s linear infinite;
+}
+@keyframes fill{to{width:100%}}
+@keyframes flow{to{background-position:-200% 0}}
+
+/* ---------- Chips ---------- */
+.powered{margin:0 0 12px;color:var(--muted);font-size:1rem;animation:fadeUp .8s 1.6s both}
+.chips{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.chip{
+  padding:9px 22px;border-radius:999px;font-weight:700;color:#fff;font-size:.95rem;
+  animation:pop .6s both,bob 3s ease-in-out infinite;
+  box-shadow:0 8px 18px rgba(37,99,235,.25);transition:transform .25s;
+}
+.chip:hover{transform:scale(1.12) rotate(-2deg)}
+.c1{background:linear-gradient(135deg,#f59e0b,#ea580c);animation-delay:1.8s,2.4s}
+.c2{background:linear-gradient(135deg,#2563eb,#1d4ed8);animation-delay:1.95s,2.7s}
+.c3{background:linear-gradient(135deg,#16a34a,#0f766e);animation-delay:2.1s,3s}
+@keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes bob{50%{translate:0 -6px}}
+
+/* ---------- Footer ---------- */
+footer{padding:20px;color:var(--muted);font-size:.9rem;animation:fadeUp 1s 2.2s both}
+
+/* ---------- Responsive ---------- */
+@media(max-width:640px){
+  header{padding:16px 20px}
+  .info{grid-template-columns:1fr}
+  main{padding-top:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .progress span{width:100%}
+}
+    </style>
+</head>
+
+<body>
+    <div class="bg" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+        <span class="blob b3"></span>
+    </div>
+
+    <header>
+        <div class="brand">
+            <span class="logo"></span>
+            <h2>{{ app_name }} Platform</h2>
+        </div>
+        <div class="status"><span class="dot"></span>Online</div>
+    </header>
+
+    <main>
+        <div class="card">
+            <div class="card-inner">
+                <h1>Welcome to {{ app_name }}!</h1>
+
+                <p class="lead">Your application is successfully deployed using Ansible.</p>
+
+                <div class="info">
+                    <div class="item">
+                        <span class="label">Server</span>
+                        <span class="value">{{ ansible_hostname }}</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">Web Port</span>
+                        <span class="value">{{ web_port }}</span>
+                    </div>
+                    <div class="item">
+                        <span class="label">Status</span>
+                        <span class="value ok">Deployed</span>
+                    </div>
+                </div>
+
+                <div class="progress"><span></span></div>
+
+                <p class="powered">Powered by</p>
+                <div class="chips">
+                    <span class="chip c1">AWS</span>
+                    <span class="chip c2">Ansible</span>
+                    <span class="chip c3">Nginx</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>{{ app_name }} &middot; Automated with Ansible</footer>
+</body>
+</html>

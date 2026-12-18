@@ -1,0 +1,11 @@
+ContentSphere Infrastructure Automation Project
+
+Cloud Provider: AWS
+Region: ap-south-1
+Automation Tool: Ansible
+
+AWS Services:
+1. Amazon EC2
+2. Amazon S3
+
+Project: IT Vedant DevOps

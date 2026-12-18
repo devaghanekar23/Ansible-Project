@@ -1,0 +1,58 @@
+
+---
+- name: Configure Dynamic ContentSphere Web Server
+  hosts: webserver
+  become: yes
+
+  tasks:
+
+    - name: Update package cache
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: "{{ nginx_service }}"
+        state: present
+
+    - name: Create application directory
+      file:
+        path: "{{ app_directory }}"
+        state: directory
+        owner: "{{ web_owner }}"
+        group: "{{ web_group }}"
+        mode: '0755'
+
+    - name: Deploy ContentSphere webpage using Jinja2
+      template:
+        src: templates/index.html.j2
+        dest: "{{ app_directory }}/index.html"
+        owner: "{{ web_owner }}"
+        group: "{{ web_group }}"
+        mode: '0644'
+
+    - name: Configure Nginx using Jinja2
+      template:
+        src: templates/nginx-default.j2
+        dest: /etc/nginx/sites-available/default
+        owner: root
+        group: root
+        mode: '0644'
+      notify: Restart Nginx
+
+    - name: Validate Nginx configuration
+      command: nginx -t
+      changed_when: false
+
+    - name: Start and enable Nginx
+      service:
+        name: "{{ nginx_service }}"
+        state: started
+        enabled: yes
+
+  handlers:
+    - name: Restart Nginx
+      service:
+        name: "{{ nginx_service }}"
+        state: restarted
+

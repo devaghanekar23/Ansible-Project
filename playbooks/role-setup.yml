@@ -1,0 +1,7 @@
+---
+- name: Deploy ContentSphere using Ansible Role
+  hosts: webserver
+  become: yes
+
+  roles:
+    - webserver

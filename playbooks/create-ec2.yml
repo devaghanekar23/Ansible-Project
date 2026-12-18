@@ -1,0 +1,36 @@
+---
+- name: Create EC2 Instance using Ansible
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    aws_region: ap-south-1
+    instance_type: t3.micro
+    ami_id: "YOUR_AMI_ID"
+    subnet_id: "YOUR_SUBNET_ID"
+    security_group_id: "YOUR_SECURITY_GROUP_ID"
+    key_name: "YOUR_KEY_PAIR_NAME"
+
+  tasks:
+    - name: Launch ContentSphere EC2 instance
+      amazon.aws.ec2_instance:
+        name: ContentSphere-Ansible-EC2
+        key_name: "{{ key_name }}"
+        instance_type: "{{ instance_type }}"
+        image_id: "{{ ami_id }}"
+        region: "{{ aws_region }}"
+        vpc_subnet_id: "{{ subnet_id }}"
+        security_group: "{{ security_group_id }}"
+        network:
+          assign_public_ip: true
+        wait: true
+        state: present
+        tags:
+          Project: ContentSphere
+          ManagedBy: Ansible
+      register: ec2_result
+
+    - name: Display EC2 instance details
+      debug:
+        var: ec2_result.instances

@@ -1,0 +1,23 @@
+---
+- name: Create ContentSphere S3 Bucket
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars:
+    aws_region: ap-south-1
+    bucket_name: contentsphere-ansible-423517870728
+
+  tasks:
+    - name: Create S3 bucket
+      amazon.aws.s3_bucket:
+        name: "{{ bucket_name }}"
+        region: "{{ aws_region }}"
+        state: present
+        tags:
+          Project: ContentSphere
+          ManagedBy: Ansible
+
+    - name: Display bucket status
+      debug:
+        msg: "ContentSphere S3 bucket created successfully"

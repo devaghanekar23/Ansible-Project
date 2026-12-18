@@ -1,0 +1,8 @@
+---
+app_name: "ContentSphere"
+app_directory: "/var/www/contentsphere"
+web_port: 80
+
+nginx_service: "nginx"
+web_owner: "www-data"
+web_group: "www-data"
